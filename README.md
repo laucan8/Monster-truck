@@ -2,7 +2,7 @@
 
 Game 3D monster truck di browser untuk anak kecil (mulai usia ±2 tahun).
 
-**Main:** https://laucan8.github.io/monster-truck-hijau/
+**Main:** https://laucan8.github.io/monster-truck/
 
 ## Cara main
 - **Setir** (kiri bawah): sentuh/geser ke kiri atau kanan untuk belok.
