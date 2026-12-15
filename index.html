@@ -6,6 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2fbf3a">
+<meta name="apple-mobile-web-app-title" content="Monster Truck">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
 <title>Monster Truck Hijau</title>
 <meta name="claude:search" content="Game 3D monster truck untuk balita di arena pasir. Anak menyetir truk hijau dengan setir dan pedal gas/rem di layar, melompati gundukan, mengumpulkan koin, dan belajar freestyle seperti donat, wheelie, dan backflip. Ada bengkel untuk modifikasi warna, motif, velg, dan ukuran roda.">
 <style>
@@ -839,7 +843,15 @@ function frame(now){
 }
 $('#coinCount').textContent=save.coins; $('#levelNum').textContent=save.level; showMission(false);
 requestAnimationFrame(frame);
-window.__game={DEMOS,updateTricks,player,get mode(){return mode},startPlay,startDemo,endDemo,openGarage,input,save,keys};
+function renderIcon(size){
+  const sc=new THREE.Scene();
+  sc.background=canvasTex(4,256,(x)=>{ const g=x.createLinearGradient(0,0,0,256); g.addColorStop(0,'#2f9cf5'); g.addColorStop(.62,'#a9dcff'); g.addColorStop(.63,'#c58a4f'); g.addColorStop(1,'#8a5a2e'); x.fillStyle=g; x.fillRect(0,0,4,256); });
+  sc.add(new THREE.HemisphereLight(0xffffff,0x8a6a4a,1.5)); const l=new THREE.DirectionalLight(0xffffff,2.2); l.position.set(8,14,12); sc.add(l);
+  const d=TRUCK('hijau'); const t=buildTruck(d,{color:d.color,rim:0xd8d8d8,size:'l',pattern:'asli',eyes:true}); t.root.rotation.y=1.25; sc.add(t.root);
+  const cam=new THREE.PerspectiveCamera(34,1,0.5,200); cam.position.set(7.5,8,15); cam.lookAt(0,3.0,0);
+  const old=new THREE.Vector2(); renderer.getSize(old); renderer.setPixelRatio(1); renderer.setSize(size,size,false);
+  renderer.render(sc,cam); const url=canvas.toDataURL('image/png'); renderer.setSize(old.x,old.y,false); return url; }
+window.__game={renderIcon,DEMOS,updateTricks,player,get mode(){return mode},startPlay,startDemo,endDemo,openGarage,input,save,keys};
 </script>
 </body>
 </html>
